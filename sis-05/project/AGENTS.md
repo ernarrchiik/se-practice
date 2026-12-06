@@ -1,39 +1,54 @@
 # AGENTS.md — Smart Campus Room Availability Checker
 
-Instructions for any coding agent working in this project. Read this file before you change
-anything, and follow it over any general habit of yours.
+## Purpose
 
-## Project
+This React and TypeScript app lets students check whether a campus room is available for a requested time slot. Use fictional room and booking data.
 
-A React + TypeScript page (Vite) that tells a student whether a campus room is free for a
-requested time. The booking rule lives in `src/booking.ts` (`canBook`); the page is `src/App.tsx`;
-the tests are in `src/booking.test.ts`.
+## Architecture
 
-Use one fictional room and fictional bookings only.
+- `src/main.tsx` mounts the React app.
+- `src/App.tsx` handles the booking form and displays the availability result.
+- `src/booking.ts` contains `canBook` and the booking rules.
+- `src/booking.test.ts` and `src/booking-risk.test.ts` verify booking behavior.
 
-## Acceptance contract
+## Setup
 
-- AC1 Reject start ≥ end and requests in the past.
-- AC2 Enforce the maximum allowed duration (120 minutes).
-- AC3 Reject a blocked room.
-- AC4 Reject overlaps. Allow bookings that only touch at endpoints.
-- AC5 Return Available / Unavailable without changing booking data.
-- AC6 Preserve clear UI feedback on desktop and mobile.
+From `sis-05/project/`, install the locked dependencies with `npm ci`. Start the app with `npm run dev` and open the Local URL printed by Vite.
 
-## Commands
+## Safe commands
 
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Tests: `npm test`
-- Build: `npm run build`
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependencies from `package-lock.json`. |
+| `npm run dev` | Run the app locally. |
+| `npm test` | Run the Vitest suite once. |
+| `npm run build` | Run the TypeScript check and produce the Vite build. |
 
-## You may
+The TypeScript check runs as part of the build. The project has no standalone lint script.
 
-- Edit any file in the project.
-- Add packages when a task needs them.
-- Do not add login, a database, or secrets.
+## Coding conventions
 
-## Before you finish
+- Keep booking rules in `src/booking.ts` and form and display logic in `src/App.tsx`.
+- Represent booking times as minutes from midnight in the booking rules.
+- Keep `canBook` pure and preserve the supplied booking data.
+- Limit changes to the task and follow the existing TypeScript style.
 
-- Make sure the page still loads.
-- Run `npm test` before proposing acceptance. Do not deploy externally.
+## Test expectations
+
+Run `npm test` and `npm run build` before requesting acceptance. For UI changes, check the form and its feedback in desktop and narrow browser layouts.
+
+- AC1. Require the start to be strictly after the current time and the end to be strictly after the start.
+- AC2. Allow durations up to 120 minutes, inclusive.
+- AC3. Reject requests for blocked rooms.
+- AC4. Reject overlaps and allow bookings that only touch at endpoints.
+- AC5. Return a boolean from `canBook` and preserve the supplied booking data.
+- AC6. Preserve clear availability feedback on desktop and mobile.
+
+## Forbidden actions
+
+- Never commit secrets, credentials, tokens, or real personal data.
+- Never deploy to production.
+- Never run destructive commands.
+- Never change dependencies without human review.
+
+Obtain human approval before merging any changes.

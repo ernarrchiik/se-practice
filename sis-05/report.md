@@ -44,16 +44,25 @@ At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** 
 
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| `npm test` | `test` | `yes` | `pass` | Vitest passed all 33 tests across 2 test files. |
+| `npm run build` | `build` | `yes` | `pass` | TypeScript checking and the Vite production build completed successfully. |
+| `npm run dev` | `run` | `yes` | `pass` | The Smart Campus page loaded in the browser and displayed the booking form and the existing booking for Room A-101. |
+| `npm run lint` | `lint` | `no` | `missing` | `npm run` listed no standalone lint script. |
 
 ### 2.3 Baseline output
 
 The **real** output of the baseline test run (or of running the program, if there were no tests):
 
 ```text
-(paste here)
+RUN  v3.2.4 /Users/ernarberenbaj/Documents/se-practice/sis-05/project
+
+ ✓ src/booking-risk.test.ts (1 test) 1ms
+ ✓ src/booking.test.ts (32 tests) 5ms
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  19:54:27
+   Duration  280ms (transform 47ms, setup 0ms, collect 60ms, tests 6ms, environment 0ms, prepare 125ms)
 ```
 
 ### 2.4 Weaknesses and missing checks
@@ -63,9 +72,9 @@ it) or `assumption` (not yet shown).
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | The baseline app lacks its own README with setup and run instructions. | git ls-files -- sis-05/ showed no sis-05/project/README.md at baseline commit ea72f7a. | fact |
+| 2 | The project has no dedicated lint command. TypeScript checking runs as part of the production build. | npm run listed test, dev, build, and preview. The build script was tsc && vite build. | fact |
+| 3 | The installed dependency tree has reported security advisories that need review. | npm ci reported 5 vulnerabilities: 2 moderate, 1 high, and 2 critical. | fact |
 
 ### 2.5 Acceptance criteria
 
@@ -73,9 +82,12 @@ Three to five things that must still be true after every change, and how you che
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
+| AC1 | A booking must start strictly after the current time and end strictly after its start. | With the current time set to 09:00, check that 09:00–10:00 and 12:00–12:00 are both rejected. |
+| AC2 | A booking can last up to 120 minutes, inclusive. | With Room A-101 selected and the current time set to 09:00, check that 12:00–14:00 is available and 12:00–14:01 is rejected. |
+| AC3 | A blocked room is unavailable even when the requested slot is free. | Confirm that 12:00–13:00 is available in Room A-101, then tick Room blocked and check that the same slot is rejected. |
+| AC4 | Bookings that overlap are rejected. Bookings that only touch at their endpoints are allowed. | With Room A-101’s existing 10:00–11:00 booking, check that 10:30–12:00 is rejected and 11:00–12:00 is available. |
+| AC5 | Checking availability returns a boolean and leaves the supplied bookings unchanged. | Run npm test and verify the boolean return and no-mutation cases in src/booking.test.ts pass. |
+
 
 ---
 
@@ -85,9 +97,9 @@ Three to five things that must still be true after every change, and how you che
 
 | | |
 | --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | |
-| Created or improved? | |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | |
+| File (`project/AGENTS.md` or `project/CLAUDE.md`) | project/AGENTS.md |
+| Created or improved? | Improved the existing file. I clarified the architecture, documented the verified commands, and added the required restrictions and human review gate. |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | no, I pasted it. I pasted the existing file into ChatGPT for review. |
 
 ### 3.2 What it covers
 
@@ -95,13 +107,13 @@ Where each topic is in the file (the heading, or the line).
 
 | Topic | Where in the file |
 | --- | --- |
-| Purpose | |
-| Architecture | |
-| Setup | |
-| Safe commands | |
-| Coding conventions | |
-| Test expectations | |
-| Forbidden actions | |
+| Purpose | Purpose — explains what the room availability checker does and specifies fictional data. |
+| Architecture | Architecture — identifies the React entry point, UI, booking rules, and tests. |
+| Setup | Setup — documents npm ci and how to start the app. |
+| Safe commands | Safe commands — lists the install, run, test, and build commands, including where TypeScript checking runs.|
+| Coding conventions | Coding conventions — keeps booking rules in src/booking.ts, uses minutes from midnight, and preserves the supplied booking data. |
+| Test expectations | Test expectations — requires tests, a build, and browser checks for UI changes. |
+| Forbidden actions |Forbidden actions — prohibits committing secrets, deploying to production, running destructive commands, and changing dependencies without review. It also requires human approval before merging. |
 
 ---
 
@@ -110,23 +122,26 @@ Where each topic is in the file (the heading, or the line).
 ### 4.1 The maintainability problem
 
 <!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+project/src/booking.ts:6–12 declares BookingRequest, and project/src/booking.ts:16–22 repeats the same fields in the canBook signature. A future change could update one declaration and leave the other out of sync.
 
 ### 4.2 The pattern I evaluated
 
 <!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+I evaluated Strategy. It would help if the app needed to switch between different booking policies. The project currently uses one policy, and Strategy would leave the duplicate type declaration to be addressed separately.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
 <!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+project/src/App.tsx:48–54 calls canBook, and project/src/booking.ts:23–32 applies the booking rules. I kept that structure and documented the duplicate type as a maintainability issue.
 
 ### 4.4 The acceptance criteria still hold
 
 The real output of the same checks, run after the decision:
 
 ```text
-(paste here)
+Rerun the commands below and paste the actual output. Compare the test count with the baseline of 33 passing tests. Record any browser checks you repeat for AC1–AC4.After reinstalling the locked dependencies with npm ci, I reran npm test and npm run build. All 33 tests passed across 2 files, matching the baseline. The TypeScript check and Vite production build also passed.
 ```
 
 ---
