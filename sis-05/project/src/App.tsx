@@ -59,7 +59,7 @@ export default function App() {
   return (
     <main className="page">
       <h1>Smart Campus Room Availability</h1>
-      <div className="row">
+      <div className="row" onChange={() => setResult(null)}>
         <label>Room
           <select value={roomId} onChange={e => setRoomId(e.target.value)}>
             {ROOMS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
