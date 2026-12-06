@@ -49,7 +49,7 @@ export default function App() {
       start: s,
       end: e,
       now: n,
-      blocked,
+      blocked: room.blocked || blocked,
       bookings: room.bookings,
     });
     
