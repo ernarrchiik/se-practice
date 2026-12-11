@@ -36,7 +36,7 @@ export function feedbackFor(reasonCode, durationMinutes) {
   switch (reasonCode) {
     case 'invalid_time': return 'Enter a valid future start time and a positive duration.';
     case 'past_time': return 'The start time must be in the future.';
-    case 'too_long': return 'The requested booking is too long.';
+    case 'too_long': return `${durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.`;
     case 'room_blocked': return 'Room A-101 is blocked and cannot be booked.';
     case 'overlap': return 'This time overlaps an existing booking.';
     case 'available': return 'Room A-101 is available for this time.';
