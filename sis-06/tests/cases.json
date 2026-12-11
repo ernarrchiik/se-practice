@@ -1,0 +1,11 @@
+[
+  {"id":"T1","category":"normal","input":{"requestedSeats":"2","availableSeats":"8"},"expected":{"status":"available","remaining":6}},
+  {"id":"T2","category":"boundary","input":{"requestedSeats":"1","availableSeats":"1"},"expected":{"status":"available","remaining":0}},
+  {"id":"T3","category":"boundary","input":{"requestedSeats":"4","availableSeats":"4"},"expected":{"status":"available","remaining":0}},
+  {"id":"T4","category":"boundary","input":{"requestedSeats":"5","availableSeats":"4"},"expected":{"status":"invalid","message":"Choose 1–4 whole seats."}},
+  {"id":"T5","category":"invalid","input":{"requestedSeats":"2.5","availableSeats":"8"},"expected":{"status":"invalid","message":"Choose 1–4 whole seats."}},
+  {"id":"T6","category":"invalid","input":{"requestedSeats":"2","availableSeats":"-1"},"expected":{"status":"invalid","message":"Available seats must be a whole number from 0 to 100."}},
+  {"id":"T7","category":"repeated","input":{"requestedSeats":"2","availableSeats":"5"},"expected":{"status":"available","remaining":3}},
+  {"id":"T8","category":"error","input":{"requestedSeats":"2","availableSeats":""},"expected":{"status":"failure","message":"Capacity unavailable. Reload the event and retry."}},
+  {"id":"T9","category":"normal","input":{"requestedSeats":"3","availableSeats":"2"},"expected":{"status":"not-available","message":"Not available — only 2 seats are available."}}
+]
