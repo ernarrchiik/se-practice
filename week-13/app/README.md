@@ -4,7 +4,7 @@ A small, dependency-free browser page that checks a fictional Room A-101 booking
 
 ## Setup
 
-No package installation is needed. Node.js 20 or newer is needed only to run the test suite.
+Setup: no dependencies. No package installation is needed. Node.js 20 or newer is needed only to run the test suite.
 Open `index.html` in a modern browser to use the checker.
 
 ## Tests
