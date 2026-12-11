@@ -5,6 +5,14 @@ const form = document.querySelector("#seat-check-form");
 const output = document.querySelector("#result");
 const remaining = document.querySelector("#remaining");
 
+for (const input of form.querySelectorAll("input")) {
+  input.addEventListener("input", () => {
+    output.textContent = "Inputs changed. Check availability again.";
+    output.dataset.state = "idle";
+    remaining.textContent = "—";
+  });
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const validation = validateSeatInput({

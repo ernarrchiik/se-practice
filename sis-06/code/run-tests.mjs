@@ -24,5 +24,11 @@ for (const testCase of cases) {
   }
   results.push(`${testCase.id} ${testCase.category}: PASS`);
 }
+
+assert.equal(checkAvailability(0, 100).status, "invalid", "invalid direct request is rejected");
+assert.equal(checkAvailability(2, 101).status, "invalid", "invalid direct capacity is rejected");
+assert.equal(checkAvailability(2, Number.NaN).status, "invalid", "unreadable direct capacity is rejected");
+results.push("direct-call validation: PASS (3 checks)");
+
 console.log(results.join("\n"));
-console.log(`${results.length}/${results.length} code cases PASS`);
+console.log(`${cases.length}/${cases.length} shared code cases PASS; 3 direct-call guards PASS`);
