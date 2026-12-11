@@ -13,9 +13,13 @@ test('C2: the 120-minute limit is available', () => {
   assert.equal(checkAvailability({ start: at(11, 30), durationMinutes: 120, now: NOW }).reasonCode, 'available');
 });
 
-test('C3: 121 minutes is classified as too_long', () => {
-  assert.equal(checkAvailability({ start: at(11, 30), durationMinutes: 121, now: NOW }).reasonCode, 'too_long');
-  assert.equal(feedbackFor('too_long', 121), 'The requested booking is too long.');
+test('C3: 121 minutes is too_long and says the limit', () => {
+  const result = checkAvailability({ start: at(11, 30), durationMinutes: 121, now: NOW });
+  assert.equal(result.reasonCode, 'too_long');
+  assert.equal(
+    feedbackFor(result.reasonCode, 121),
+    '121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.',
+  );
 });
 
 test('C4: overlapping booking is unavailable', () => {
