@@ -1,0 +1,11 @@
+Test ID,Requested seats,Available seats
+T1,2,8
+T2,1,1
+T3,4,4
+T4,5,4
+T5,2.5,8
+T6,2,-1
+T7,2,5
+T7-repeat,2,5
+T8,2,
+T9,3,2

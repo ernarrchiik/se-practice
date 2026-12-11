@@ -1,0 +1,52 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Berenbay Yernar"
+  student_id: "24B031709"
+  group: "Mon 16:00-19:00 (schedule supplied; group code not provided)"
+  github: "ernarrchiik"
+
+assistant:
+  tool: "ChatGPT (Codex)"
+  model: "GPT-6 Codex; exact build version not displayed"
+
+app:
+  name: "SeatCheck"
+  language: "javascript"
+  lowcode_platform: "Apple Numbers"
+  starting_version: "new"
+
+counts:
+  test_cases: 9
+  code_pass: 9
+  lowcode_pass: 9
+  findings: 5
+  findings_confirmed: 2
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "not-ready"
+
+checker:
+  pass: 20
+  fail: 2
+  error: 0
+  commit: "6e95283"
+  known_fails: [E1, L16]
+
+review_findings:
+  - "finding 1: code/logic.js originally accepted an out-of-contract direct request; range guards and direct-call assertions were added"
+  - "finding 2: code/ui.js kept a stale result while inputs changed; the UI now clears it and asks for a recheck"
+  - "finding 3: code/validate.js may spend time scanning very long numeric text; performance impact was not measured"
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: no
+  no_secrets_or_personal_data: no
+  ai_usage_disclosed: yes

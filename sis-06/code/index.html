@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Preview whether a small event can fit a seat request.">
+    <title>SeatCheck — availability preview</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="ui.js"></script>
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">EVENT TOOL · PREVIEW ONLY</p>
+      <h1>SeatCheck</h1>
+      <p class="intro">Check a group request against the seats currently reported as available.</p>
+      <form id="seat-check-form" novalidate>
+        <label for="requested-seats">Seats requested <span>1–4 whole seats</span></label>
+        <input id="requested-seats" name="requestedSeats" type="number" min="1" max="4" step="1" value="2" required>
+        <label for="available-seats">Seats available <span>0–100 whole seats</span></label>
+        <input id="available-seats" name="availableSeats" type="number" min="0" max="100" step="1" value="8">
+        <button type="submit">Check availability</button>
+      </form>
+      <section class="result" aria-live="polite" aria-atomic="true">
+        <p class="result-label">Result</p>
+        <p id="result" data-state="idle">Enter both values and check availability.</p>
+        <p class="remaining-row">Seats that would remain <strong id="remaining">—</strong></p>
+      </section>
+      <p class="note">Preview only. This check does not reserve seats or change inventory.</p>
+    </main>
+  </body>
+</html>
