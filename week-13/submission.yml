@@ -1,0 +1,50 @@
+# week-13/submission.yml — factual declaration for the lab.
+
+schema: 1
+week: "13"
+
+student:
+  name: "Berenbay Yernar"
+  student_id: "24B031709"
+  github: "ernarrchiik"
+
+assistant:
+  tool: "ChatGPT (Codex)"
+  model: "GPT-6"
+
+project:
+  starting_point: "new"
+  baseline_commit: "990cb3f"
+  language: "js"
+
+workflow:
+  issues: [13, 14]
+  pull_request: 15
+  reviewer:
+  reviewed_pr:
+  decision: "no-merge"
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 2
+
+checker:
+  pass: 14
+  fail: 7
+  error: 0
+  commit: "609861d"
+  known_fails: [A1, E1, E2, E3, L1, L7, L8]
+
+review_findings:
+  - "C2: the 120-minute boundary still returns available after the feedback-only change."
+  - "#13: stating the input, limit and next step makes the message acceptance criteria testable."
+  - "evidence/fix.diff: the feature PR changes only two app files."
+
+honesty:
+  not_self_approved: "yes"
+  reviewer_never_pushed: "yes"
+  booking_decisions_unchanged: "yes"
+  merged_only_through_gate: "yes"
+  outputs_unedited: "yes"
+  ai_usage_disclosed: "yes"
