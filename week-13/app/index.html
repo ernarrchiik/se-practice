@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Campus · Room availability</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">SMART CAMPUS · ROOM CHECKER</p>
+        <h1>Check room availability</h1>
+        <p class="lede">Choose a start time and duration to check Room A-101.</p>
+      </header>
+
+      <section class="bookings" aria-labelledby="bookings-title">
+        <div>
+          <h2 id="bookings-title">Existing bookings</h2>
+          <p class="room-name">Room A-101 <span class="room-status">Available</span></p>
+        </div>
+        <ul>
+          <li><span>B1</span><time>10:00–11:00</time></li>
+          <li><span>B2</span><time>14:00–15:00</time></li>
+        </ul>
+      </section>
+
+      <form id="booking-form">
+        <div class="fields">
+          <label>Current time
+            <input id="current-time" type="time" value="09:00" required />
+          </label>
+          <label>Start time
+            <input id="start-time" type="time" value="11:30" required />
+          </label>
+          <label>Duration
+            <span class="duration-input">
+              <input id="duration" type="number" min="0" step="1" value="121" required />
+              <span>minutes</span>
+            </span>
+          </label>
+        </div>
+        <label class="blocked-toggle">
+          <input id="room-blocked" type="checkbox" />
+          Room is blocked
+        </label>
+        <button type="submit">Check availability</button>
+      </form>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <p class="result-label">Result <code id="reason-code"></code></p>
+        <p id="result-message" class="result-message"></p>
+      </section>
+      <footer>Fictional test data · bookings are never changed</footer>
+    </main>
+  </body>
+</html>

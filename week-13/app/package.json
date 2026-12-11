@@ -1,0 +1,8 @@
+{
+  "name": "smart-campus-room-checker-week-13",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
