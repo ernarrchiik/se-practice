@@ -367,9 +367,7 @@ Known failures, copied from that run:
 | L1 | Reviewer and classmate usernames are not valid GitHub usernames. | No peer-review partner or classmate PR was supplied. |
 | L7 | No classmate review, comments, answers, or decision. | PR #15 has no reviewer or review submissions. |
 | L8 | No classmate PR URL, review comments, author responses, or decision. | I did not review a classmate's PR. |
-| L13 | Reflection is 23 words; the requirement is 80–150 words. | The assignment requires the student's own reflection, so it remains for the student to write. |
-
-The checker reports **13 pass, 8 fail, 0 error**. These failures are also listed in
+The checker reports **14 pass, 7 fail, 0 error**. These failures are also listed in
 `submission.yml` under `checker.known_fails`. The independent validator's D12 peer-work check is
 expected to fail while the reviewer and reviewed PR are absent; the checker does not include D12.
 
@@ -377,7 +375,10 @@ expected to fail while the reviewer and reviewed PR are absent; the checker does
 
 ## 10. Reflection
 
-<!-- Student-only requirement: write 80–150 words in your own words, naming an issue, case or review comment. -->
+Working on Issue #13 and C3 showed me that validation messages should explain both the limit and how to fix the problem.
 
-Student reflection not yet written. This section is intentionally left for the student because the
-assignment requires a personal reflection without assistant text.
+The baseline correctly rejected a 121-minute request as `too_long`, but the message did not mention the 120-minute limit or the solution. The updated message states the requested duration and suggests choosing 120 minutes or less.
+
+C2 still accepts a 120-minute booking. The C1–C7 results and B1/B2 data remain unchanged. Although the feature branch tests passed, that was not enough to merge. Because no classmate review was available, I left PR #15 open with **NO MERGE**.
+
+In future work, I will treat user feedback, regression tests, and independent review as separate release checks.

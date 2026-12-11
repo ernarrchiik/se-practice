@@ -30,11 +30,11 @@ counts:
   findings_confirmed: 2
 
 checker:
-  pass: 13
-  fail: 8
+  pass: 14
+  fail: 7
   error: 0
-  commit: "f14a006"
-  known_fails: [A1, E1, E2, E3, L1, L7, L8, L13]
+  commit: "609861d"
+  known_fails: [A1, E1, E2, E3, L1, L7, L8]
 
 review_findings:
   - "C2: the 120-minute boundary still returns available after the feedback-only change."

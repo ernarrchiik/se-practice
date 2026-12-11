@@ -7,7 +7,7 @@ including anything an AI tool produced.
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
 | ChatGPT (Codex) | GPT-6 | Drafted the Smart Campus checker, the 121-minute message change, and the C3 regression test. The assistant ran the tests; student review is still required. | `app/index.html`, `app/styles.css`, `app/src/booking.js`, `app/src/main.js`, `app/tests/booking.test.js`, `app/README.md`, `app/package.json` |
-| ChatGPT (Codex) | GPT-6 | Prepared the issues, PR description, worksheet, declaration, AI review, and bounded background-agent task plan. No background agent was started. | `lab-report.md`, `submission.yml`, `AI_USAGE.md`, `evidence/fix.diff` |
+| ChatGPT (Codex) | GPT-6 | Prepared the issues, PR description, worksheet, declaration, AI review, and bounded background-agent task plan. I provided an initial reflection example, then the student rewrote and supplied the final reflection; the instructor permitted AI use. No background agent was started. | `lab-report.md`, `submission.yml`, `AI_USAGE.md`, `evidence/fix.diff` |
 
 **Every line of the change and the test was read by me before I committed it:** no — the assistant
 wrote the code and test; student review is still required.
@@ -32,7 +32,8 @@ baseline and feature-branch test outputs are copied from actual local runs.
 
 **Anything I accepted from the AI without fully understanding it:**
 The student has not yet reviewed `app/src/booking.js`, `app/src/main.js`, or
-`app/tests/booking.test.js`; review them before signing or submitting.
+`app/tests/booking.test.js`; review them before signing or submitting. ChatGPT supplied an initial
+reflection example; the final reflection wording was rewritten and supplied by the student.
 
 Signed: pending student signature  
 Date: 11 Dec 2026
