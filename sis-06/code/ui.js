@@ -5,11 +5,15 @@ const form = document.querySelector("#seat-check-form");
 const output = document.querySelector("#result");
 const remaining = document.querySelector("#remaining");
 
+function showStatus(message, state, remainingSeats = "—") {
+  output.textContent = message;
+  output.dataset.state = state;
+  remaining.textContent = remainingSeats;
+}
+
 for (const input of form.querySelectorAll("input")) {
   input.addEventListener("input", () => {
-    output.textContent = "Inputs changed. Check availability again.";
-    output.dataset.state = "idle";
-    remaining.textContent = "—";
+    showStatus("Inputs changed. Check availability again.", "idle");
   });
 }
 
@@ -21,9 +25,7 @@ form.addEventListener("submit", (event) => {
   });
 
   if (!validation.ok) {
-    output.textContent = validation.message;
-    output.dataset.state = validation.kind;
-    remaining.textContent = "—";
+    showStatus(validation.message, validation.kind);
     return;
   }
 
@@ -31,7 +33,9 @@ form.addEventListener("submit", (event) => {
     validation.requestedSeats,
     validation.availableSeats,
   );
-  output.textContent = result.message;
-  output.dataset.state = result.status;
-  remaining.textContent = result.remaining === null ? "—" : String(result.remaining);
+  showStatus(
+    result.message,
+    result.status,
+    result.remaining === null ? "—" : String(result.remaining),
+  );
 });
